@@ -1,0 +1,2368 @@
+{% load poll_extras %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<link rel="stylesheet" href="../static/css/styles_for_index.css">
+	<link rel="stylesheet" href="../static/css/chiefslider.css">
+	<link rel="shortcut icon" href="https://st4.depositphotos.com/21230196/23349/v/450/depositphotos_233499746-stock-illustration-hotel-icon-trendy-design-style.jpg">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Work+Sans&display=swap" rel="stylesheet">
+	<title>Document</title>
+	<style>
+	/*!
+* chiefSlider
+*   site: https://itchief.ru/javascript/slider
+*   github: https://github.com/itchief/how-to
+*
+* Copyright 2018-2021 Alexander Maltsev
+* Licensed under MIT (https://github.com/itchief/chiefSlider/blob/main/LICENSE)
+*/
+
+.slider {
+  position: relative;
+}
+
+.slider__container {
+  overflow: hidden;
+}
+
+.slider__wrapper {
+  /*overflow: hidden;*/
+}
+
+.slider__items {
+  display: flex;
+  transition: transform 0.5s ease;
+}
+
+.slider_disable-transition {
+  transition: none;
+}
+
+.slider__item {
+  flex: 0 0 100%;
+  max-width: 100%;
+  user-select: none;
+}
+
+/* кнопки влево и вправо */
+
+.slider__control {
+  position: absolute;
+  top: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 65px;
+  color: #fff;
+  text-align: center;
+  height: 50px;
+  transform: translateY(-50%);
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.slider__control_hide {
+  display: none;
+}
+
+.slider__control[data-slide='prev'] {
+  left: 0;
+}
+
+.slider__control[data-slide='next'] {
+  right: 0;
+}
+
+.slider__control:hover,
+.slider__control:focus {
+  color: #fff;
+  text-decoration: none;
+  outline: 0;
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.slider__control::before,  .slider__control::after{
+  content: '';
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  background: transparent no-repeat center center;
+  background-size: 100% 100%;
+}
+
+.slider__control[data-slide='prev']::before {
+  background-image: url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%23fff' viewBox='0 0 8 8'%3E%3Cpath d='M5.25 0l-4 4 4 4 1.5-1.5-2.5-2.5 2.5-2.5-1.5-1.5z'/%3E%3C/svg%3E");
+}
+
+.slider__control[data-slide='next']::after {
+  background-image: url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%23fff' viewBox='0 0 8 8'%3E%3Cpath d='M2.75 0l-1.5 1.5 2.5 2.5-2.5 2.5 1.5 1.5 4-4-4-4z'/%3E%3C/svg%3E");
+}
+
+/* индикаторы */
+
+.slider__indicators {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 15;
+  display: flex;
+  justify-content: center;
+  padding-left: 0;
+  margin-right: 15%;
+  margin-left: 15%;
+  list-style: none;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.slider__indicators li {
+  box-sizing: content-box;
+  flex: 0 1 auto;
+  width: 30px;
+  height: 5px;
+  margin-right: 3px;
+  margin-left: 3px;
+  text-indent: -999px;
+  cursor: pointer;
+  background-color: rgba(255, 255, 255, 0.5);
+  background-clip: padding-box;
+  border-top: 15px solid transparent;
+  border-bottom: 15px solid transparent;
+}
+
+.slider__indicators li.active {
+  background-color: rgba(255, 255, 255, 0.9);
+}
+	</style>
+	<style>
+	body{
+	margin: 0;
+	padding: 0;
+	font-family: 'Work Sans', sans-serif;
+}
+
+nav{
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	width: 100%;
+	background: rgba(255, 255, 255, 0.2); 
+  	backdrop-filter: blur(5px);
+}
+
+.navigation{
+	width: 70%;
+}
+
+header{
+	background-image: url(../images/header-image.jpg);
+  	background-repeat: no-repeat;
+  	background-size: cover;
+  	background-position: center;
+  	position: relative;
+  	height: 60.5em;
+}
+
+header:after {
+	content: '';
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	background: rgba(0,0,0,.5);
+	z-index: 2;
+}
+
+.inner {
+  	position: relative;
+  	z-index: 3;
+  	color: #fff;
+  	text-align: center;  
+  	width: 100%;
+  	height: 100%;
+}
+
+.logo{
+	font-size: 1.3em;
+	margin: 0 20%;
+}
+
+ul{
+	display: flex;
+	justify-content: space-around;
+	width: 70%;
+	font-size: 1.2em;
+}
+
+.navigation>ul>li {
+    list-style-type: none; 
+}
+
+a{
+	text-decoration: none;
+	font-weight: bold;
+	color: #fff;
+}
+
+li>a:hover{
+	color: #fc4e00;
+	transition: .5s;
+}
+
+.currentpage{
+	color: #fc4e00 !important;
+}
+
+.background{
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: end;
+	height: 80%;
+	color: #fff;
+	z-index: 3;
+}
+
+.slogan>h1{
+	font-size: 2.5em;
+}
+
+.logotipe{
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	width: 30%;
+}
+
+.logotipe>h2{
+	font-size: 2em;
+}
+
+.logotipe>hr{
+	width: 30%;
+	height: 7%;
+	background-color: #fc4e00;
+	border: none;
+	border-radius: 50px;
+}
+
+
+.background>form{
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	border-radius: 15px;
+	height: 10%;
+	width: 45%;
+	background-color: #2C394B;
+}
+
+.background>form>hr{
+	margin: 0.1%;
+	height: 50px;
+	border-color: #fff; 
+}
+
+.check{
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	text-align: left;
+	margin: 7%;
+}
+
+.check>img{
+	height: 25px;
+	width: 35px;
+}
+
+.data{
+	margin-left: 10%;
+}
+
+.butt{
+	display: flex;
+}
+
+.data>h3, .butt>p{
+	margin: 0;
+}
+
+.butt>p{
+	font-size: .9em;
+}
+
+button{
+	height: 100%;
+	background-color: #00416d;
+	border: none;
+	border-bottom-right-radius: 15px;
+	border-top-right-radius: 15px; 
+	cursor: pointer;
+}
+
+button>img{
+	width: 100%;
+	height: 100%;
+} 
+
+
+.datepicker-toggle {
+  display: inline-block;
+  position: relative;
+  width: 19px;
+  height: 19px;
+  margin-left: 4%;
+}
+
+.datepicker-toggle-button {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: url("../images/down-arrow.png") transparent center center no-repeat;
+  background-size: 18px 19px;
+}
+
+.datepicker-input {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.datepicker-input::-webkit-calendar-picker-indicator {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+
+.about-us, .restaurant{
+	display: flex;
+	margin: 5% 0;
+}
+
+.restaurant{
+	margin-bottom: 1%;
+}
+
+.title{
+	display: flex;
+	align-items: center;
+}
+
+.title>hr{
+	width: 36px;
+	height: 5px;
+	margin: 0;
+	margin-left: 21px;
+	background-color: #fc4e00;
+	border-radius: 50px;
+	border: none;
+}
+
+.text-1{
+	padding-top: 3%;
+}
+
+.text{
+	width: 50%;
+}
+
+.photo{
+	width: 57%;
+}
+
+.photo>img{
+	width: 1200px;
+}
+
+.phone{
+	display: none;
+}
+
+
+.hotel{
+	display: flex;
+	justify-content: space-around;
+	background-color: #bcbcbc;
+	padding: 3% 0;
+}
+
+.all{
+	width: 90%;
+	height: 90%;
+}
+
+.all>.description, .all>.title{
+	margin-left: 18.5%;
+}
+
+.description{
+	width: 20%;
+	margin-bottom: 3%;
+}
+
+.description>p{
+	margin: 0;
+}
+
+.rooms{
+	display: flex;
+	justify-content: space-around;
+	width: 70%;
+	margin: 0 12%;
+}
+
+.room{
+	width: 15%;
+}
+
+.image{
+  width: 300px;
+  height: 300px;
+}
+
+.image-room-1{
+	background: url(https://static3.karpaty.info/data/objects/img/4265/in29.jpg) 50% 50% no-repeat; /* 50% 50% centers image in div */
+}
+
+.image-room-2{
+	background: url(https://static3.karpaty.info/data/objects/img/4265/in20.jpg) 50% 50% no-repeat; /* 50% 50% centers image in div */
+}
+
+.image-room-3{
+	background: url(https://static3.karpaty.info/data/objects/img/4265/in23.jpg) 50% 50% no-repeat; /* 50% 50% centers image in div */
+}
+
+.room>img{
+	width: 100%;
+}
+
+.room>h2{
+	margin: 0;
+	margin-top: 7%;
+}
+
+.room>form>button:hover{
+	transition: .3s;
+}
+
+.room>form>button:hover{
+	color: #000;
+}
+
+.info>h4{
+	margin: 0;
+}
+
+.info{
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+
+.rate{
+	color: gold;
+}
+
+.book{
+	height: 40px;
+	border-radius: 1px;
+	color: #fff;
+	margin: 10% 0;
+}
+
+
+.facilities{
+	background-image: url(https://static1.karpaty.info/data/objects/img/4265/out9.jpg);
+	background-repeat: no-repeat;
+  	background-size: cover;
+  	background-position: center;
+  	position: relative;
+  	height: 30em;
+  	color: #fff;
+}
+
+
+.facilities:after {
+	content: '';
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	background: rgba(0,0,0,.5);
+	z-index: 2;
+}
+
+.fac{
+	display: flex;
+	flex-direction: column;
+	width: 25%;
+	background: rgba(255, 255, 255, 0.2); 
+  	backdrop-filter: blur(10px);
+}
+
+.fac{
+	margin-left: 5%;
+	height: 100%;
+}
+
+.fac>.title, .fac>ul{
+	margin-top: 12%;
+	margin-left: 8%;
+}
+
+.fac>ul{
+	flex-direction: column;
+	text-align: left;
+	font-size: 1.4em;
+	margin-top: 10%;
+}
+
+.fac>ul>li{
+	margin-bottom: 5%;
+}
+
+
+.galary{
+	padding: 7%;
+}
+
+.photos{
+  margin-top: 5%;
+  width: 100%;
+}
+
+label{
+	font-weight: bold;
+}
+
+.reviews{
+	margin-left: 7%;
+	margin-bottom: 3%;
+}
+
+input:nth-child(1){
+	margin-right: 3%;
+	margin-left: 3%;
+}
+
+.slider__container {
+	padding-left: 0;
+	padding-right: 0;
+}
+
+.slider__item {
+	flex: 0 0 50%;
+	max-width: 50%;
+	height: 650px;
+	background-color: #fff;
+}
+
+.slider__item-container {
+	text-align: center;
+	height: 650px;
+}
+
+.slider>form{
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	padding: 1%;
+	width: 98%;
+	background-color: #2C394b;
+}
+
+.slider>form>button{
+	border-radius: 50px;
+	padding: .5%;
+	color: #fff;
+	font-size: .9em;
+	transition: .3s;
+}
+
+.slider>form>button:hover{
+	color: #000;
+}
+
+.slider__item-content{
+	display: flex;
+	flex-direction: column;
+	align-items: start;
+	padding-left: 10%;
+	padding-top: 5%;
+	height: 100%;
+	color: #fff;
+}
+
+.blur{
+	height: 100%;
+	width: 30%;
+	margin-left: 10%;
+	padding-top: 3%;
+	backdrop-filter: blur(3px);
+}
+
+.nameanddate{
+	font-size: 1.5em;
+}
+
+.comentar{
+	font-weight: bold;
+	font-size: 1.3em;
+}
+
+.slider__item{
+	background-blend-mode: multiply;
+	background-repeat: no-repeat;
+	background-size: cover;
+	background-position: center;
+	background-color: rgba(0,0,0,.45);
+}
+
+.slider__item:nth-child(odd){
+	background-image: url(https://cf.bstatic.com/xdata/images/hotel/max1280x900/285133264.jpg?k=5b0cca5c8928a179b13ee46ad4be3c9d05ed647ca9bb137a389b901d22a3f402&o=&hp=1);
+}
+
+.slider__item:nth-child(even){
+	background-image: url(https://static3.karpaty.info/data/objects/img/4265/out8.jpg);
+}
+
+.rating-area {
+	overflow: hidden;
+	width: 263px;
+	margin: 3% 0;
+	margin-left: 11.5%;
+}
+.rating-area:not(:checked) > input {
+	display: none;
+}
+.rating-area:not(:checked) > label {
+	float: right;
+	width: 42px;
+	padding: 0;
+	cursor: pointer;
+	font-size: 32px;
+	line-height: 32px;
+	color: lightgrey;
+	text-shadow: 1px 1px #bbb;
+}
+.rating-area:not(:checked) > label:before {
+	content: '★';
+}
+.rating-area > input:checked ~ label {
+	color: gold;
+	text-shadow: 1px 1px #c60;
+}
+.rating-area:not(:checked) > label:hover,
+.rating-area:not(:checked) > label:hover ~ label {
+	color: gold;
+}
+.rating-area > input:checked + label:hover,
+.rating-area > input:checked + label:hover ~ label,
+.rating-area > input:checked ~ label:hover,
+.rating-area > input:checked ~ label:hover ~ label,
+.rating-area > label:hover ~ input:checked ~ label {
+	color: gold;
+	text-shadow: 1px 1px goldenrod;
+}
+.rate-area > label:active {
+	position: relative;
+}
+
+textarea{
+	resize: none;
+}
+
+.rating-mini {
+	display: inline-block;
+	font-size: 0;
+}
+.rating-mini span {
+	padding: 0;
+	font-size: 20px;
+	line-height: 1;
+	color: lightgrey;
+}
+.rating-mini > span:before {
+	content: '★';
+}
+.rating-mini > span.active {
+	color: gold;
+}
+
+.navbar{
+	display: none;
+}
+
+
+iframe{
+	width: 88%;
+	margin: 0 6%;
+	border-radius: 30px;
+	margin-bottom: 10%;
+	margin-top: 7%;
+}
+
+
+footer{
+	display: flex;
+	justify-content: space-around;
+	flex-direction: column;
+	background-color: #00416D;
+}
+
+.links{
+	display: flex;
+	align-items: start;
+	justify-content: center;
+	margin: 0 20%;
+	padding: 1% 0;
+}
+
+.information>.logo{
+	color: #fff;
+	margin: 0;
+}
+
+.information{
+	display: flex;
+	flex-direction: column;
+	height: 200px;
+	width: 25%;
+}
+
+.links-l{
+	display: flex;
+	flex-direction: column;
+}
+
+.links-l>a{
+	margin: 2% 0;
+	transition: .7s;
+}
+
+.links-l>a:hover{
+	text-decoration: underline;
+}
+
+.quick_access, .social_media{
+	color: #fff;
+	margin-top: 2%;
+	width: 20%;
+}
+
+.links-ll>a{
+	margin: 2.5% 0;
+}
+
+.links-media{
+	display: flex;
+}
+
+.links-media>a{
+	width: 40px;
+	height: 40px;
+	border-radius: 50%;
+	margin: 0 3.5%;
+}
+
+.links-media>a>img{
+	width: 40px;
+	height: 40px;
+	background-color: #fff;
+	border-radius: 50%;
+	border: 0;
+}
+
+footer>hr{
+	margin: 0;
+}
+
+.copyright{
+	height: 50px;
+	color: #fff;
+	background-color: #2C394b;
+	text-align: center;
+}
+
+
+.dakisvan {
+	background: #00416d;
+	border-radius: 3px;
+	color: #f9f0f0;
+	display: inline-block;
+	font-size: 15px;
+	padding: 10px 20px;
+	text-decoration: none;
+	text-align: center;
+	min-width: 60px;
+	position: relative;
+	transition: color .1s ease;
+}
+.dakisvan:hover {
+	background: #2C394b;
+}
+.dakisvan.valokan-big {
+	font-size: 18px;
+	padding: 15px 20px;
+	min-width: 100px;
+}
+.valokan-close {
+	color: #00416d;
+	font-size: 30px;
+	text-decoration: none;
+	padding:10px;
+	position: absolute;
+	right: 7px;
+	top: 0;
+}
+.valokan-close:hover {
+	color: #2C394b;
+}
+.kadobagud:before {
+	content: "";
+	display: none;
+	background: rgba(255, 255, 255, 0.2); 
+	backdrop-filter: blur(5px);
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	z-index: 10;
+}
+.midsalod:before {
+	display: block;
+}
+.midsalod .angebes-koverla {
+	transform: translate(0, 0);
+	top: 20%;
+}
+.angebes-koverla {
+	background: #fefefe;
+	border: #232222 solid 0px;
+	border-radius: 5px;
+	margin-left: -200px;
+	text-align:center;
+	position: fixed;
+	left: 50%;
+	top: -100%;
+	z-index: 11;
+	width: 450px;
+	box-shadow:0 5px 10px rgba(25, 24, 24, 0.3);
+	transform: translate(0, -500%);
+	transition: transform 0.3s ease-out;
+}
+
+.davasgu-kevanud {
+	padding: 20px;
+}
+.davasgu-kevanud input, textarea{
+	width:200px;
+	padding:8px;
+	border:1px solid #ddd;
+	color:#888;
+	outline:0;
+	font-size:14px;
+	font-weight:bold;
+	margin-top: 10px;
+}
+
+.kusane-avasgun{
+	display: flex;
+	justify-content: center;
+}
+
+.doveacko-gangeroun,
+.kusane-avasgun {
+	padding: 10px 20px;
+}
+.doveacko-gangeroun {
+	border-bottom: #eeeeee solid 1px;
+}
+.doveacko-gangeroun h2 {
+	font-size: 20px;
+}
+
+
+@media(max-width: 1700px){
+	.background>form{
+		width: 50%;
+	}
+
+	.about-us>.text-1{
+		width: 55%;
+		margin-left: 5%;
+	}
+
+	.photo>img{
+		width: 1000px;
+	}
+
+	.about-us>.text-1>.text{
+		width: 70%;
+	}
+
+	.rooms{
+		width: 80%;
+		margin: 0 10%;
+	}
+
+	.room{
+		width: 27%;
+	}
+}
+
+@media(max-width: 1500px){
+	.background>form{
+		width: 55%;
+	}
+}
+
+@media(max-width: 1300px){
+	.background>form{
+		width: 65%;
+	}
+}
+
+@media(max-width: 1300px){
+	nav>.logo{
+		margin: 0 10%;
+	}
+
+	.navigation>ul{
+		width: 90%;
+	}
+
+	.background>form{
+		width: 80%;
+	}
+
+	.check{
+		margin: 3%;
+	}
+
+	.about-us, .restaurant{
+		flex-direction: column;
+		margin-bottom: 10%;
+		margin-top: 0;
+	}
+
+	.text{
+		width: 70%;
+	}
+
+	.photo{
+		width: 100%;
+	}
+
+	.photo>img{
+		width: 100%;
+	}
+
+	.text-1{
+		padding: 0;
+		display: flex;
+		flex-direction: column;
+		align-items: end;
+		padding-right: 10%;
+	}
+
+	.all>.description{
+		width: 50%;
+		margin-bottom: 7%;
+	}
+
+	.rooms{
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		margin: 0 15%;
+	}
+
+	.room{
+		width: 45%;
+		margin-bottom: 3%;
+	}
+
+
+	.fac{
+		width: 50%;
+	}
+
+	footer>.links{
+		justify-content: space-between;
+		padding: 3% 0;
+		margin: 0 10%;
+	}
+
+	.information, .quick_access, .social_media{
+		width: 30%;
+	}
+
+	.quick_access{
+		width: 25%;
+	}
+}
+
+@media(max-width: 1000px){
+	nav>.logo{
+		margin: 0 10%;
+	}
+
+	.navigation>ul{
+		width: 90%;
+	}
+
+	.background>form{
+		width: 80%;
+	}
+
+	.check{
+		margin: 3%;
+	}
+
+	.about-us, .restaurant{
+		flex-direction: column;
+		margin-bottom: 10%;
+		margin-top: 0;
+	}
+
+	.text{
+		width: 70%;
+	}
+
+	.photo{
+		width: 100%;
+	}
+
+	.photo>img{
+		width: 100%;
+	}
+
+	.about-us>.text-1{
+		width: 85%;
+	}
+
+	.about-us>.text-1>.text{
+		width: 80%;
+	}
+
+	.text-1{
+		padding: 0;
+		display: flex;
+		flex-direction: column;
+		align-items: end;
+		padding-right: 10%;
+	}
+
+	.all>.description{
+		width: 50%;
+		margin-bottom: 7%;
+	}
+
+	.rooms{
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		margin: 0 15%;
+	}
+
+	.room{
+		width: 60%;
+		margin-bottom: 3%;
+	}
+
+	.blur{
+		width: 70%;
+	}
+
+	.slider>form{
+		padding: 2% 0;
+		width: 100%;
+	}
+
+	.slider>form>button{
+		width: 20%;
+		padding: 1.5%;
+	}
+
+	.fac{
+		width: 50%;
+	}
+
+	footer>.links{
+		justify-content: space-between;
+		padding: 3% 0;
+		margin: 0 10%;
+	}
+
+	.information, .quick_access, .social_media{
+		width: 30%;
+	}
+
+	.quick_access{
+		width: 25%;
+	}
+}
+
+@media(max-width: 500px){
+	header{
+		height: 50em;
+	}
+
+	.background>form{
+		display: none;
+	}
+
+	.logotipe{
+		width: 50%;
+	}
+
+	.logotipe>hr{
+		margin: 0 3%;
+	}
+
+	.slogan{
+		font-size: .6em;
+	}
+
+	.rooms{
+		margin: 0;
+		width: 100%;
+	}
+
+	.navigation{
+		display: none;
+	}
+
+	.about-us>.text-1, .restaurant>.text-1{
+		width: 90%;
+		padding: 0;
+	}
+
+	.about-us>.text-1>.text, .restaurant>.text-1>.text{
+		width: 100%;
+	}
+
+	.restaurant>.text-1{
+		margin-left: 5%;
+	}
+
+	.all>.description, .all>.title{
+		margin-left: 5%;
+	}
+
+	.photo{
+		height: 17em;
+		width: 90%;
+		margin: 5%;
+	}
+
+	.photo>img{
+		height: 100%;
+	}
+
+	.phone{
+		display: block;
+	}
+
+	.computer{
+		display: none;
+	}
+
+	.all>.description{
+		width: 70%;
+		margin-bottom: 10%;
+	}
+
+	.blur{
+		width: 85%;
+		margin-left: 5%;
+	}
+
+	.nameanddate{
+		text-align: left;
+	}
+
+	.slider>a{
+		display: none;
+	}
+
+	.slider>form{
+		padding: 3% 0;
+		width: 100%;
+	}
+
+	.slider>form>button{
+		padding: 3% 0;
+		width: 45%;
+	}
+
+	.angebes-koverla{
+		left: 57%;
+		width: 350px;
+	}
+
+	.rating-area{
+		margin-left: -2%;
+	}
+
+	.room{
+		width: 85%;
+	}
+
+	.facilities{
+		height: 25em;
+	}
+
+	.fac{
+		width: 70%;
+	}
+
+	footer>.links{
+		flex-direction: column;
+		margin: 0;
+		margin-bottom: 10%;
+		padding: 0 15%;
+	}
+
+	.information, .quick_access, .social_media{
+		width: 60%;
+		margin-bottom: 7%;
+	}
+
+	.quick_access{
+		align-self: end;
+	}
+
+	.links-l{
+		margin: 5% 0;
+		margin-left: 5%;
+	}
+
+
+	nav>.logo{
+		display: none;
+	}
+
+	.navbar>.logo{
+		margin: 0;
+		margin: 0 7%;
+		display: block;
+	}
+
+	.navbar>.logo>h2{
+		margin: 0;
+	}
+
+	.navbar {
+    	display: flex;
+    	justify-content: space-between;
+    	align-items: center;
+    	padding: 1.5rem 0;
+	}
+
+	.bar {
+	    display: block;
+	    width: 25px;
+	    height: 3px;
+	    margin: 5px auto;
+	    -webkit-transition: all 0.3s ease-in-out;
+	    transition: all 0.3s ease-in-out;
+	    background-color: #101010;
+	}
+
+	.nav-menu {
+	    display: flex;
+	    justify-content: space-between;
+	    align-items: center;
+	}
+
+	.nav-item {
+	    margin-left: 5rem;
+	}
+
+	.nav-link{
+	    font-size: 1.6rem;
+	    font-weight: 400;
+	    color: #475569;
+	}
+
+	.nav-logo {
+	    font-size: 2.1rem;
+	    font-weight: 500;
+	    color: #482ff7;
+	}
+
+	.nav-item {
+	    margin-left: 5rem;
+	}
+
+	.nav-link{
+	    font-size: 1.6rem;
+	    font-weight: 400;
+	    color: #fff;
+	}
+
+	.nav-menu{
+		display: none;
+	}
+
+	.nav-menu>li{
+		list-style: none;
+	}
+
+    .nav-menu.active {
+    	display: flex;
+    	position: fixed;
+        left: -100%;
+        flex-direction: column;
+        background-color: #333;
+        width: 100%;
+        text-align: center;
+        transition: 0.3s;
+        box-shadow:
+            0 10px 27px rgba(0, 0, 0, 0.05);
+        left: 0;
+        padding: 0;
+        top: -1.4rem;
+    }
+
+    .nav-item {
+        margin: 2.5rem 0;
+    }
+
+    .hamburger {
+    	margin: 0 7%;
+        display: block;
+        cursor: pointer;
+    }
+
+    .hamburger.active .bar:nth-child(2) {
+        opacity: 0;
+    }
+
+    .hamburger.active .bar:nth-child(1) {
+        transform: translateY(8px) rotate(45deg);
+    }
+
+    .hamburger.active .bar:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg);
+    }
+
+    .title{
+    	min-height: 50px;
+    }
+}
+	</style>
+</head>
+<body>
+	<header>
+		<div class="inner">
+			<nav>
+				<div class="logo">
+					<h2>Гірка</h2>
+				</div>
+				<div class="navigation">
+					<ul>
+						<li><a href="/" class="currentpage">Головна</a></li>
+						<li><a href="/hotel">Готель</a></li>
+						<li><a href="/restaurant" >Ресторан</a></li>
+						<li><a href="#contacts">Контакти</a></li>
+					</ul>
+				</div>
+			</nav>
+			<nav class="navbar">
+	            <div class="logo"><h2>Гірка</h2></div>
+	            <ul class="nav-menu">
+	                <li class="nav-item">
+	                    <a href="/" class="nav-link main currentpage">Головна</a>
+	                </li>
+	                <li class="nav-item">
+	                    <a href="/hotel" class="nav-link">Готель</a>
+	                </li>
+	                <li class="nav-item">
+	                    <a href="/restaurant" class="nav-link">Ресторан</a>
+	                </li>
+	                <li class="nav-item">
+	                    <a href="#contacts" class="nav-link">Контакти</a>
+	                </li>
+	                <li class="nav-item">
+	                    <a href="/book" class="nav-link">Забронювати</a>
+	                </li>	         
+	            </ul>
+	            <div class="hamburger">
+	                <span class="bar"></span>
+	                <span class="bar"></span>
+	                <span class="bar"></span>
+	            </div>
+	        </nav>
+			<div class="background">
+				<div class="logotipe">
+					<hr/><h2>Гірка</h2><hr/>
+				</div>
+				<div class="slogan">
+					<h1>{{ phrase }}</h1>
+				</div>
+			
+				<form action="">	
+					<div class="check">
+						<!--<input type="date">-->
+						<img src="https://icon-library.com/images/calendar-icon-white-png/calendar-icon-white-png-28.jpg" alt="">
+						<div class="data">
+							<h3>Заїзд</h3>
+							<div class="butt">
+								<p id="check-in-p">Немає</p>
+								<span class="datepicker-toggle">
+								  <span class="datepicker-toggle-button"></span>
+								  <input name="check-in" type="date" class="datepicker-input check-in" min="{{ min_date }}">
+								</span>
+							</div>
+						</div>
+					</div>
+					<hr/>
+					<div class="check">
+						<!--<input type="date">-->
+						<img src="https://icon-library.com/images/calendar-icon-white-png/calendar-icon-white-png-28.jpg" alt="">
+						<div class="data">
+							<h3>Виїзд</h3>
+							<div class="butt">
+								<p id="check-out-p">Немає</p>
+								<span class="datepicker-toggle">
+								  <span class="datepicker-toggle-button"></span>
+								  <input name="check-out" type="date" class="datepicker-input check-out" min="{{ min_date }}">
+								</span>
+							</div>
+						</div>
+					</div>
+					<hr/>
+					<div class="check">
+						<!--<input type="date">-->
+						<img src="https://www.seekpng.com/png/full/25-254406_white-person-icon-png-people-white-icon-png.png" alt="">
+						<div class="data">
+							<h3>Людей</h3>
+							<div class="butt">
+								<p id="persons">Немає</p>
+								<span class="datepicker-toggle">
+								  <span class="datepicker-toggle-button"></span>
+								  <select class="datepicker-input" name="persons">
+									<option value="01">1</option>   
+									<option value="02">2</option>   
+									<option value="03">3</option>   
+									<option value="04">4</option>   
+									<option value="05">5</option>   
+									<option value="06">6</option>   
+									<option value="07">7</option>   
+									<option value="08">8</option>   
+									<option value="09">9</option>   
+									<option value="10">10</option> 
+									<option value="11">11</option> 
+									<option value="12">12</option> 
+									<option value="13">13</option> 
+									<option value="14">14</option> 
+									<option value="15">15</option> 
+									<option value="16">16</option> 
+									<option value="17">17</option> 
+									<option value="18">18</option> 
+									<option value="19">19</option> 
+									<option value="20">20</option> 
+									<option value="21">21</option> 
+									<option value="22">22</option> 
+									<option value="23">23</option> 
+									<option value="24">24</option> 
+									<option value="25">25</option> 
+									<option value="26">26</option> 
+									<option value="27">27</option> 
+									<option value="28">28</option> 
+									<option value="29">29</option> 
+									<option value="30">30</option> 
+									<option value="31">31</option> 
+									<option value="32">32</option> 
+									<option value="33">33</option> 
+									<option value="34">34</option> 
+									<option value="35">35</option> 
+									<option value="36">36</option> 
+									<option value="37">37</option> 
+									<option value="38">38</option> 
+									<option value="39">39</option> 
+									<option value="40">40</option> 
+									<option value="41">41</option> 
+									<option value="42">42</option> 
+									<option value="43">43</option> 
+									<option value="44">44</option> 
+									<option value="45">45</option> 
+									<option value="46">46</option> 
+									<option value="47">47</option> 
+									<option value="48">48</option> 
+									<option value="49">49</option> 
+									<option value="50">50</option> 
+									<option value="51">51</option> 
+									<option value="52">52</option> 
+									<option value="53">53</option> 
+									<option value="54">54</option> 
+									<option value="55">55</option> 
+									<option value="56">56</option> 
+									<option value="57">57</option> 
+									<option value="58">58</option> 
+									<option value="59">59</option> 
+									<option value="60">60</option> 
+								  </select>
+								</span>
+							</div>
+							
+						</div>
+					</div>
+					<button class="tobook" type="submit" name="tobook"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/VisualEditor_-_Icon_-_Search-big_-_white.svg/1200px-VisualEditor_-_Icon_-_Search-big_-_white.svg.png" alt=""></button>
+				</form>
+			</div>
+		</div>
+	</header>
+	<div class="about-us">
+		<div class="photo">
+			<img src="../static/images/about-us.png" alt="" class="computer">
+			<img src="https://static1.karpaty.info/data/objects/img/4265/out9.jpg" alt="" class="phone">
+		</div>
+		<div class="text-1">
+			<div class="title">
+				<h2>ПРО НАС</h2>
+				<hr/>
+			</div>
+			<div class="text">
+				<p>Lorem ipsum dolor sit amet consectetur adipisicing, elit. Suscipit vero ullam doloremque, labore perferendis repellat aliquam nobis enim soluta deserunt hic iste? Saepe accusamus fuga quis perferendis error nostrum expedita!
+				Corrupti iste dolorem nobis eius quis voluptas repellendus et facere necessitatibus, vel autem dolor mollitia perferendis consequatur nemo placeat est officia ipsam officiis maiores sapiente? Commodi, labore. Eos, repudiandae, veritatis!
+				Quo enim, mollitia ea ab accusantium illo ratione, provident sapiente vel doloribus. Qui, similique fuga eligendi excepturi nemo earum quaerat temporibus aut aliquam ut, itaque reprehenderit, molestias voluptatum dolorum quam.
+				Ipsam dignissimos unde molestiae atque ut quam esse perspiciatis nam at iure fuga, nostrum. Ducimus vitae magni qui, nesciunt minima, culpa animi, sapiente quisquam hic iusto quidem mollitia repudiandae, dicta.
+				Sapiente error fugiat optio laboriosam. Ea reprehenderit unde vero in doloremque deserunt quo quaerat dicta, accusamus delectus ducimus, tempora, neque optio, veniam dolores enim accusantium nobis ipsam quia saepe modi.</p>
+			</div>
+		</div>
+	</div>
+	<div class="hotel">
+		<div class="all">
+			<div class="title">
+				<h2>КІМНАТИ</h2>
+				<hr/>
+			</div>
+			<div class="description">
+				<p>Забронюйте комфортний номер і проведіть тут незабутній час</p>
+			</div>
+			<div class="rooms">
+				<div class="room">
+					<div class="image image-room-1"></div>
+					<h2>Стандартний</h2>
+					<p>Lorem ipsum, dolor sit amet consectetur</p>
+					<div class="info">
+						<h4>400 грн/день</h4>
+						<h4 class="rate">★★★</h4>
+					</div>
+					<form action="" method="POST">
+						{% csrf_token %}
+						<button name="standart" type="submit" class="book">Забронювати</button>
+					</form>
+				</div>
+				<div class="room">
+					<div class="image image-room-2"></div>
+					<h2>Напівлюкс</h2>
+					<p>Lorem ipsum, dolor sit amet consectetur</p>
+					<div class="info">
+						<h4>500 грн/день</h4>
+						<h4 class="rate">★★★★</h4>
+					</div>
+					<form action="" method="POST">
+						{% csrf_token %}
+						<button name="quitelux" type="submit" class="book">Забронювати</button>
+					</form>
+				</div>
+				<div class="room">
+					<div class="image image-room-3"></div>
+					<h2>Люкс</h2>
+					<p>Lorem ipsum, dolor sit amet consectetur</p>
+					<div class="info">
+						<h4>700 грн/день</h4>
+						<h4 class="rate">★★★★★</h4>
+					</div>
+					
+					<form action="" method="POST">
+						{% csrf_token %}
+						<button name="lux" type="submit" class="book">Забронювати</button>
+					</form>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="restaurant">
+		<div class="photo">
+			<img src="../static/images/restaurant.png" alt="" class="computer">
+			<img src="https://static2.karpaty.info/data/objects/img/4265/out5.jpg" alt="" class="phone">
+		</div>
+		<div class="text-1">
+			<div class="title">
+				<h2>РЕСТОРАН ТА БАР</h2>
+				<hr/>
+			</div>
+			<div class="text">
+				<p>Lorem ipsum dolor sit amet consectetur adipisicing, elit. Suscipit vero ullam doloremque, labore perferendis repellat aliquam nobis enim soluta deserunt hic iste? Saepe accusamus fuga quis perferendis error nostrum expedita!
+				Corrupti iste dolorem nobis eius quis voluptas repellendus et facere necessitatibus, vel autem dolor mollitia perferendis consequatur nemo placeat est officia ipsam officiis maiores sapiente? Commodi, labore. Eos, repudiandae, veritatis!</p>
+			</div>
+		</div>
+	</div>
+	<div class="facilities">
+		<div class="inner">
+			<div class="fac">
+				<div class="title">
+					<h2>ПЕРЕВАГИ</h2>
+					<hr/>
+				</div>
+				<ul>
+					<li>Гарний вид</li>
+					<li>Смачна кухня</li>
+					<li>Великі зали</li>
+					<li>Розваги</li>
+					<li>Парковка</li>
+				</ul>
+			</div>
+		</div>	
+	</div>
+	<div class="galary">
+		<div class="title">
+			<h2>КІЛЬКА ГАРНИХ ФОТО</h2>
+			<hr/>
+		</div>
+		<img class="photos" src="../static/images/collage.png" alt="">
+	</div>
+
+	<div class="title reviews">
+		<h2>ВІДГУКИ</h2>
+		<hr/>
+	</div>
+	<div class="slider" data-slider="chiefslider">
+      <div class="slider__container">
+        <div class="slider__wrapper">
+          <div class="slider__items">
+			  {% for review in reviews %}
+	            <div class="slider__item">
+	              <div class="slider__item-container">
+	              	<div class="blur">
+	              		<div class="slider__item-content">
+		                	<h3 class="nameanddate">{{ review.first_name }} {{ review.last_name }} • {{ review.date }}</h3>
+		                	<pre class="comentar">{{ review.comment }}</pre>
+		                	<div class="rating-mini">
+								{% for i in plus|index:forloop.counter %}
+									<span class="active"></span>
+								{% endfor %}	 
+								{% for i in minus|index:forloop.counter %}
+									<span></span>    
+								{% endfor %}  
+							</div>
+		                </div>
+	              	</div>
+	              </div>
+	            </div>
+			  {% endfor %}
+          </div>
+        </div>
+      </div>
+      <a href="#" class="slider__control" data-slide="prev">Prev</a>
+      <a href="#" class="slider__control" data-slide="next">Next</a>
+	  <form action="">
+		<button class="openmodal">Додати коментар</button>
+	  </form>
+    </div>
+
+	<div class="kadobagud kadobagud-reviews" aria-hidden="true">
+		<div class="angebes-koverla">
+		<div class="doveacko-gangeroun">
+		<h2>Залиште свій відгук</h2>
+		<a href="#" class="valokan-close closemodal" aria-hidden="true">×</a>
+		</div>
+		<div class="davasgu-kevanud">
+		<div class="kusane-avasgun">
+		<form method="POST" class="post-form">{% csrf_token %}
+			<input type="text" name="first_name" placeholder="Ім'я" size="20" required/><br>
+			<input type="text" name="last_name" placeholder="Прізвище" size="20" required/></div>
+			<textarea name="comment" rows="7" placeholder="Напишіть коментар" size="20"></textarea>
+			<div class="rating-area">
+				<input type="radio" id="star-5" name="rating" value="5" required>
+				<label for="star-5" title="Оцінка «5»"></label>	
+				<input type="radio" id="star-4" name="rating" value="4" required>
+				<label for="star-4" title="Оцінка «4»"></label>    
+				<input type="radio" id="star-3" name="rating" value="3" required>
+				<label for="star-3" title="Оцінка «3»"></label>  
+				<input type="radio" id="star-2" name="rating" value="2" required>
+				<label for="star-2" title="Оцінка «2»"></label>    
+				<input type="radio" id="star-1" name="rating" value="1" required>
+				<label for="star-1" title="Оцінка «1»"></label>
+			</div>
+			<button class="dakisvan" name="addreview">Додати відгук</button>	
+		</form>
+		
+		</div>
+		</div>
+	</div>
+
+	<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3300.171088717762!2d23.5142905159075!3d49.0369199960731!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x473a233856aa5e1f%3A0x60f38dfc00999d34!2z0JPQvtGC0LXQu9GMICLQk9GW0YDQutCwIg!5e1!3m2!1suk!2sua!4v1642613691979!5m2!1suk!2sua" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+
+	<footer>
+		<div class="links">
+			<div class="information">
+				<div class="logo">
+					<h2>Гірка</h2>
+				</div>
+				<div class="links-l" id="contacts">
+					<a href="https://www.google.com.ua/maps/place/%D0%93%D0%BE%D1%82%D0%B5%D0%BB%D1%8C+%22%D0%93%D1%96%D1%80%D0%BA%D0%B0%22/@49.03692,23.5142905,758m/data=!3m2!1e3!4b1!4m8!3m7!1s0x473a233856aa5e1f:0x60f38dfc00999d34!5m2!4m1!1i2!8m2!3d49.0369165!4d23.5164792!5m1!1e4?hl=ua">м. Сколе, вул. Івасюка 1А</a>
+					<a href="mailto:girka@gmail.com">girka@gmail.com</a>
+					<a href="">+380(68)-566-0615</a>
+				</div>
+			</div>
+			<div class="quick_access">
+				<div class="title">
+					<h3>Швидкий доступ</h3>
+				</div>
+				<div class="links-l links-ll">
+					<a href="">Головна</a>
+					<a href="hotel.html">Готель</a>
+					<a href="restaurant.html">Ресторан</a>
+				</div>			
+			</div>
+			<div class="social_media">
+				<div class="title">
+					<h3>Слідкуйте за нами</h3>
+				</div>
+				<div class="links-media">
+					<a href=""><img src="../static/images/instagram.png" alt="Instagram icon" title="Наш Isnatgram"></a>
+					<a href=""><img src="../static/images/facebook.png" alt="Facebook icon" title="Наш Facebook"></a>
+					<a href="https://www.booking.com/hotel/ua/girka-skole.uk.html?aid=304142;label=gen173nr-1DCAEoggI46AdIKVgEaOkBiAEBmAEpuAEYyAEM2AED6AEB-AEDiAIBqAIEuALrw7GPBsACAdICJDZlNjUwNjFiLTRlZWQtNGYwNS1iZWQzLWQ2NmJiMjdiYzQ0NtgCBOACAQ;sid=02be4a677ec12bff6f355f25eb9a5268;dest_id=7064303;dest_type=hotel;dist=0;group_adults=2;group_children=0;hapos=1;hpos=1;no_rooms=1;req_adults=2;req_children=0;room1=A%2CA;sb_price_type=total;sr_order=popularity;srepoch=1642881537;srpvid=fc9b8c80b45800f3;type=total;ucfs=1&#hotelTmpl"><img src="../static/images/booking.png" alt="Booking icon" title="Наш Booking"></a>
+				</div>
+			</div>
+		</div>
+		<hr/>
+		<div class="copyright">
+			<h3>Copyright 2022 Гірка</h3>
+		</div>
+	</footer>
+
+
+
+	<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+	<script>
+		var monthes = ['Січень', 'Лютий', 'Березень', 'Квітень', 'Травень', 'Червень', 'Липень', 'Серепнь', 'Вересень', 'Жовтень', 'Листопад', 'Грудень']
+
+		$('.datepicker-toggle>select').on('change', function() {
+		  document.getElementById("persons").innerHTML = this.value;
+		});
+
+		$('.check-out').on('change', function() {
+		  document.getElementById("check-out-p").innerHTML = monthes[parseInt(this.value.split('-')[1])-1] + '-' + this.value.split('-')[2];	
+		});
+
+		$('.check-in').on('change', function() {
+		  document.getElementById("check-in-p").innerHTML = monthes[parseInt(this.value.split('-')[1])-1] + '-' + this.value.split('-')[2];	
+		});
+	</script>
+
+
+	<script src="../static/js/chiefslider.js"></script>
+	<script>
+		const $slider = document.querySelector('[data-slider="chiefslider"]');
+		new ChiefSlider($slider, {
+			loop: true
+		});
+	</script>
+
+	<script>
+		const anchor = document.querySelector('a[href*="#contacts"]')
+
+		anchor.addEventListener('click', function (e) {
+		  e.preventDefault()
+		    
+		  const blockID = anchor.getAttribute('href').substr(1)
+		    
+		  document.getElementById(blockID).scrollIntoView({
+		    behavior: 'smooth',
+		    block: 'start'
+		  })
+		})
+	</script>	
+
+	<script>
+		const hamburger = document.querySelector(".hamburger");
+		const navMenu = document.querySelector(".nav-menu");
+
+		hamburger.addEventListener("click", mobileMenu);
+
+		function mobileMenu() {
+		    hamburger.classList.toggle("active");
+		    navMenu.classList.toggle("active");
+		}
+	</script>
+
+
+
+	<script>
+		$('.openmodal').click(function (e) {
+		e.preventDefault();
+		$('.kadobagud-reviews').addClass('midsalod');
+		});
+		$('.closemodal').click(function (e) {
+		e.preventDefault();
+		$('.kadobagud-reviews').removeClass('midsalod');
+		});
+	</script>
+	<script>
+	'use strict';
+
+const SELECTOR_ITEM = '.slider__item';
+const SELECTOR_ITEMS = '.slider__items';
+const SELECTOR_WRAPPER = '.slider__wrapper';
+const SELECTOR_PREV = '.slider__control[data-slide="prev"]';
+const SELECTOR_NEXT = '.slider__control[data-slide="next"]';
+const SELECTOR_INDICATOR = '.slider__indicators>li';
+
+const SLIDER_TRANSITION_OFF = 'slider_disable-transition';
+const CLASS_CONTROL = 'slider__control';
+const CLASS_CONTROL_HIDE = 'slider__control_hide';
+const CLASS_ITEM_ACTIVE = 'slider__item_active';
+const CLASS_INDICATOR_ACTIVE = 'active';
+
+function hasTouchDevice() {
+  return !!('ontouchstart' in window || navigator.maxTouchPoints);
+}
+
+function hasElementInVew($elem) {
+  const rect = $elem.getBoundingClientRect();
+  const windowHeight = window.innerHeight || document.documentElement.clientHeight;
+  const windowWidth = window.innerWidth || document.documentElement.clientWidth;
+  const vertInView = rect.top <= windowHeight && rect.top + rect.height >= 0;
+  const horInView = rect.left <= windowWidth && rect.left + rect.width >= 0;
+  return vertInView && horInView;
+}
+
+function ChiefSlider($elem, config) {
+  // configuration of the slider
+  this._config = {
+    loop: true,
+    autoplay: false,
+    interval: 5000,
+    pauseOnHover: true,
+    refresh: true,
+    swipe: true,
+  };
+  // slider properties
+  this._widthItem = 0;
+  this._widthWrapper = 0;
+  this._itemsInVisibleArea = 0;
+  this._transform = 0; // текущее значение трансформации
+  this._transformStep = 0; // значение шага трансформации
+  this._intervalId = null;
+  // elements of slider
+  this._$root = null; // root element of slider (default ".slider__item")
+  this._$wrapper = null; // element with class ".slider__wrapper"
+  this._$items = null; // element with class ".slider__items"
+  this._$itemList = null; // elements with class ".slider__item"
+  this._$controlPrev = null; // element with class .slider__control[data-slide="prev"]
+  this._$controlNext = null; // element with class .slider__control[data-slide="next"]
+  this._$indicatorList = null; // индикаторы
+  // min and min order
+  this._minOrder = 0;
+  this._maxOrder = 0;
+  // items with min and max order
+  this._$itemByMinOrder = null;
+  this._$itemByMaxOrder = null;
+  // min and max value of translate
+  this._minTranslate = 0;
+  this._maxTranslate = 0;
+  // default slider direction
+  this._direction = 'next';
+  // determines whether the position of item needs to be determined
+  this._updateItemPositionFlag = false;
+  this._activeItems = [];
+  this._isTouchDevice = hasTouchDevice();
+
+  // constructor
+  this._init($elem, config);
+  this._addEventListener();
+}
+
+// initial setup of slider
+ChiefSlider.prototype._init = function ($root, config) {
+  // elements of slider
+  this._$root = $root;
+  this._$itemList = $root.querySelectorAll(SELECTOR_ITEM);
+  this._$items = $root.querySelector(SELECTOR_ITEMS);
+  this._$wrapper = $root.querySelector(SELECTOR_WRAPPER);
+  this._$controlPrev = $root.querySelector(SELECTOR_PREV);
+  this._$controlNext = $root.querySelector(SELECTOR_NEXT);
+  this._$indicatorList = $root.querySelectorAll(SELECTOR_INDICATOR);
+  // create some constants
+  const $itemList = this._$itemList;
+  const widthItem = $itemList[0].offsetWidth;
+  const widthWrapper = this._$wrapper.offsetWidth;
+  const itemsInVisibleArea = Math.round(widthWrapper / widthItem);
+  // initial setting properties
+  this._widthItem = widthItem;
+  this._widthWrapper = widthWrapper;
+  this._itemsInVisibleArea = itemsInVisibleArea;
+  this._transformStep = 100 / itemsInVisibleArea;
+  for (let key in config) {
+    if (this._config.hasOwnProperty(key)) {
+      this._config[key] = config[key];
+    }
+  }
+  // initial setting order and translate items
+  for (let i = 0, length = $itemList.length; i < length; i++) {
+    $itemList[i].dataset.index = i;
+    $itemList[i].dataset.order = i;
+    $itemList[i].dataset.translate = 0;
+    if (i < itemsInVisibleArea) {
+      this._activeItems.push(i);
+    }
+  }
+  this._updateClassForActiveItems();
+  // hide prev arrow for non-infinite slider
+  if (!this._config.loop) {
+    if (this._$controlPrev) {
+      this._$controlPrev.classList.add(CLASS_CONTROL_HIDE);
+    }
+    return;
+  }
+  // translate last item before first
+  const count = $itemList.length - 1;
+  const translate = -$itemList.length * 100;
+  $itemList[count].dataset.order = -1;
+  $itemList[count].dataset.translate = -$itemList.length * 100;
+  $itemList[count].style.transform = 'translateX('.concat(translate, '%)');
+  // update values of extreme properties
+  this._updateExtremeProperties();
+  this._updateIndicators();
+  // calling _autoplay
+  this._autoplay();
+};
+
+// подключения обработчиков событий для слайдера
+ChiefSlider.prototype._addEventListener = function () {
+  const $root = this._$root;
+
+  // on click
+  $root.addEventListener('click', this._eventHandler.bind(this));
+
+  // on hover
+  if (this._config.autoplay && this._config.pauseOnHover) {
+    $root.addEventListener(
+      'mouseenter',
+      function () {
+        this._autoplay('stop');
+      }.bind(this)
+    );
+    $root.addEventListener(
+      'mouseleave',
+      function () {
+        this._autoplay();
+      }.bind(this)
+    );
+  }
+
+  // on resize
+  if (this._config.refresh) {
+    window.addEventListener(
+      'resize',
+      function () {
+        window.requestAnimationFrame(this._refresh.bind(this));
+      }.bind(this)
+    );
+  }
+
+  // on transitionstart and transitionend
+  if (this._config.loop) {
+    this._$items.addEventListener(
+      'transitionstart',
+      function () {
+        // transitionstart
+        this._updateItemPositionFlag = true;
+        window.requestAnimationFrame(this._updateItemPosition.bind(this));
+      }.bind(this)
+    );
+    this._$items.addEventListener(
+      'transitionend',
+      function () {
+        // transitionend
+        this._updateItemPositionFlag = false;
+      }.bind(this)
+    );
+  }
+
+  // on touchstart and touchend
+  if (this._isTouchDevice && this._config.swipe) {
+    $root.addEventListener(
+      'touchstart',
+      function (e) {
+        this._touchStartCoord = e.changedTouches[0].clientX;
+      }.bind(this)
+    );
+    $root.addEventListener(
+      'touchend',
+      function (e) {
+        const touchEndCoord = e.changedTouches[0].clientX;
+        const delta = touchEndCoord - this._touchStartCoord;
+        if (delta > 50) {
+          this._moveToPrev();
+        } else if (delta < -50) {
+          this._moveToNext();
+        }
+      }.bind(this)
+    );
+  }
+
+  // on mousedown and mouseup
+  if (!this._isTouchDevice && this._config.swipe) {
+    $root.addEventListener(
+      'mousedown',
+      function (e) {
+        this._touchStartCoord = e.clientX;
+      }.bind(this)
+    );
+    $root.addEventListener(
+      'mouseup',
+      function (e) {
+        const touchEndCoord = e.clientX;
+        const delta = touchEndCoord - this._touchStartCoord;
+        if (delta > 50) {
+          this._moveToPrev();
+        } else if (delta < -50) {
+          this._moveToNext();
+        }
+      }.bind(this)
+    );
+  }
+};
+
+// update values of extreme properties
+ChiefSlider.prototype._updateExtremeProperties = function () {
+  const $itemList = this._$itemList;
+  this._minOrder = +$itemList[0].dataset.order;
+  this._maxOrder = this._minOrder;
+  this._$itemByMinOrder = $itemList[0];
+  this._$itemByMaxOrder = $itemList[0];
+  this._minTranslate = +$itemList[0].dataset.translate;
+  this._maxTranslate = this._minTranslate;
+  for (let i = 0, length = $itemList.length; i < length; i++) {
+    const $item = $itemList[i];
+    const order = +$item.dataset.order;
+    if (order < this._minOrder) {
+      this._minOrder = order;
+      this._$itemByMinOrder = $item;
+      this._minTranslate = +$item.dataset.translate;
+    } else if (order > this._maxOrder) {
+      this._maxOrder = order;
+      this._$itemByMaxOrder = $item;
+      this._minTranslate = +$item.dataset.translate;
+    }
+  }
+};
+
+// update position of item
+ChiefSlider.prototype._updateItemPosition = function () {
+  if (!this._updateItemPositionFlag) {
+    return;
+  }
+  const $wrapper = this._$wrapper;
+  const $wrapperClientRect = $wrapper.getBoundingClientRect();
+  const widthHalfItem = $wrapperClientRect.width / this._itemsInVisibleArea / 2;
+  const count = this._$itemList.length;
+  if (this._direction === 'next') {
+    const wrapperLeft = $wrapperClientRect.left;
+    const $min = this._$itemByMinOrder;
+    let translate = this._minTranslate;
+    const clientRect = $min.getBoundingClientRect();
+    if (clientRect.right < wrapperLeft - widthHalfItem) {
+      $min.dataset.order = this._minOrder + count;
+      translate += count * 100;
+      $min.dataset.translate = translate;
+      $min.style.transform = 'translateX('.concat(translate, '%)');
+      // update values of extreme properties
+      this._updateExtremeProperties();
+    }
+  } else {
+    const wrapperRight = $wrapperClientRect.right;
+    const $max = this._$itemByMaxOrder;
+    let translate = this._maxTranslate;
+    const clientRect = $max.getBoundingClientRect();
+    if (clientRect.left > wrapperRight + widthHalfItem) {
+      $max.dataset.order = this._maxOrder - count;
+      translate -= count * 100;
+      $max.dataset.translate = translate;
+      $max.style.transform = 'translateX('.concat(translate, '%)');
+      // update values of extreme properties
+      this._updateExtremeProperties();
+    }
+  }
+  // updating...
+  requestAnimationFrame(this._updateItemPosition.bind(this));
+};
+
+// _updateClassForActiveItems
+ChiefSlider.prototype._updateClassForActiveItems = function () {
+  const activeItems = this._activeItems;
+  const $itemList = this._$itemList;
+  for (let i = 0, length = $itemList.length; i < length; i++) {
+    const $item = $itemList[i];
+    const index = +$item.dataset.index;
+    if (activeItems.indexOf(index) > -1) {
+      $item.classList.add(CLASS_ITEM_ACTIVE);
+    } else {
+      $item.classList.remove(CLASS_ITEM_ACTIVE);
+    }
+  }
+};
+
+// _updateIndicators
+ChiefSlider.prototype._updateIndicators = function () {
+  const $indicatorList = this._$indicatorList;
+  const $itemList = this._$itemList;
+  if (!$indicatorList.length) {
+    return;
+  }
+  for (let index = 0, length = $itemList.length; index < length; index++) {
+    const $item = $itemList[index];
+    if ($item.classList.contains(CLASS_ITEM_ACTIVE)) {
+      $indicatorList[index].classList.add(CLASS_INDICATOR_ACTIVE);
+    } else {
+      $indicatorList[index].classList.remove(CLASS_INDICATOR_ACTIVE);
+    }
+  }
+};
+
+// move slides
+ChiefSlider.prototype._move = function () {
+  if (!hasElementInVew(this._$root)) {
+    return;
+  }
+
+  const step = this._direction === 'next' ? -this._transformStep : this._transformStep;
+  const transform = this._transform + step;
+
+  if (!this._config.loop) {
+    const endTransformValue =
+      this._transformStep * (this._$itemList.length - this._itemsInVisibleArea);
+    if (transform < -endTransformValue || transform > 0) {
+      return;
+    }
+    this._$controlPrev.classList.remove(CLASS_CONTROL_HIDE);
+    this._$controlNext.classList.remove(CLASS_CONTROL_HIDE);
+    if (transform === -endTransformValue) {
+      this._$controlNext.classList.add(CLASS_CONTROL_HIDE);
+    } else if (transform === 0) {
+      this._$controlPrev.classList.add(CLASS_CONTROL_HIDE);
+    }
+  }
+
+  const activeIndex = [];
+  if (this._direction === 'next') {
+    for (let i = 0, length = this._activeItems.length; i < length; i++) {
+      let index = this._activeItems[i];
+      let newIndex = ++index;
+      if (newIndex > this._$itemList.length - 1) {
+        newIndex -= this._$itemList.length;
+      }
+      activeIndex.push(newIndex);
+    }
+  } else {
+    for (let i = 0, length = this._activeItems.length; i < length; i++) {
+      let index = this._activeItems[i];
+      let newIndex = --index;
+      if (newIndex < 0) {
+        newIndex += this._$itemList.length;
+      }
+      activeIndex.push(newIndex);
+    }
+  }
+  this._activeItems = activeIndex;
+  this._updateClassForActiveItems();
+  this._updateIndicators();
+
+  this._transform = transform;
+  this._$items.style.transform = 'translateX('.concat(transform, '%)');
+};
+
+// _moveToNext
+ChiefSlider.prototype._moveToNext = function () {
+  this._direction = 'next';
+  this._move();
+};
+
+// _moveToPrev
+ChiefSlider.prototype._moveToPrev = function () {
+  this._direction = 'prev';
+  this._move();
+};
+
+// _moveTo
+ChiefSlider.prototype._moveTo = function (index) {
+  const $indicatorList = this._$indicatorList;
+  let nearestIndex = null;
+  let diff = null;
+  for (let i = 0, length = $indicatorList.length; i < length; i++) {
+    const $indicator = $indicatorList[i];
+    if ($indicator.classList.contains(CLASS_INDICATOR_ACTIVE)) {
+      const slideTo = +$indicator.dataset.slideTo;
+      if (diff === null) {
+        nearestIndex = slideTo;
+        diff = Math.abs(index - nearestIndex);
+      } else {
+        if (Math.abs(index - slideTo) < diff) {
+          nearestIndex = slideTo;
+          diff = Math.abs(index - nearestIndex);
+        }
+      }
+    }
+  }
+  diff = index - nearestIndex;
+  if (diff === 0) {
+    return;
+  }
+  this._direction = diff > 0 ? 'next' : 'prev';
+  for (let i = 1; i <= Math.abs(diff); i++) {
+    this._move();
+  }
+};
+
+// обработчик click для слайдера
+ChiefSlider.prototype._eventHandler = function (e) {
+  const $target = e.target;
+  this._autoplay('stop');
+  if ($target.classList.contains(CLASS_CONTROL)) {
+    // при клике на кнопки влево и вправо
+    e.preventDefault();
+    this._direction = $target.dataset.slide;
+    this._move();
+  } else if ($target.dataset.slideTo) {
+    // при клике на индикаторы
+    const index = +$target.dataset.slideTo;
+    this._moveTo(index);
+  }
+  this._autoplay();
+};
+
+// _autoplay
+ChiefSlider.prototype._autoplay = function (action) {
+  if (!this._config.autoplay) {
+    return;
+  }
+  if (action === 'stop') {
+    clearInterval(this._intervalId);
+    this._intervalId = null;
+    return;
+  }
+  if (this._intervalId === null) {
+    this._intervalId = setInterval(
+      function () {
+        this._direction = 'next';
+        this._move();
+      }.bind(this),
+      this._config.interval
+    );
+  }
+};
+
+// _refresh
+ChiefSlider.prototype._refresh = function () {
+  // create some constants
+  const $itemList = this._$itemList;
+  const widthItem = $itemList[0].offsetWidth;
+  const widthWrapper = this._$wrapper.offsetWidth;
+  const itemsInVisibleArea = Math.round(widthWrapper / widthItem);
+
+  if (itemsInVisibleArea === this._itemsInVisibleArea) {
+    return;
+  }
+
+  this._autoplay('stop');
+
+  this._$items.classList.add(SLIDER_TRANSITION_OFF);
+  this._$items.style.transform = 'translateX(0)';
+
+  // setting properties after reset
+  this._widthItem = widthItem;
+  this._widthWrapper = widthWrapper;
+  this._itemsInVisibleArea = itemsInVisibleArea;
+  this._transform = 0;
+  this._transformStep = 100 / itemsInVisibleArea;
+  this._updateItemPositionFlag = false;
+  this._activeItems = [];
+
+  // setting order and translate items after reset
+  for (let i = 0, length = $itemList.length; i < length; i++) {
+    const $item = $itemList[i];
+    const position = i;
+    $item.dataset.index = position;
+    $item.dataset.order = position;
+    $item.dataset.translate = 0;
+    $item.style.transform = 'translateX(0)';
+    if (position < itemsInVisibleArea) {
+      this._activeItems.push(position);
+    }
+  }
+
+  this._updateClassForActiveItems();
+
+  window.requestAnimationFrame(
+    function () {
+      this._$items.classList.remove(SLIDER_TRANSITION_OFF);
+    }.bind(this)
+  );
+
+  // hide prev arrow for non-infinite slider
+  if (!this._config.loop) {
+    if (this._$controlPrev) {
+      this._$controlPrev.classList.add(CLASS_CONTROL_HIDE);
+    }
+    return;
+  }
+
+  // translate last item before first
+  const count = $itemList.length - 1;
+  const translate = -$itemList.length * 100;
+  $itemList[count].dataset.order = -1;
+  $itemList[count].dataset.translate = -$itemList.length * 100;
+  $itemList[count].style.transform = 'translateX('.concat(translate, '%)');
+  // update values of extreme properties
+  this._updateExtremeProperties();
+  this._updateIndicators();
+  // calling _autoplay
+  this._autoplay();
+};
+
+// public
+ChiefSlider.prototype.next = function () {
+  this._moveToNext();
+};
+ChiefSlider.prototype.prev = function () {
+  this._moveToPrev();
+};
+ChiefSlider.prototype.moveTo = function (index) {
+  this._moveTo(index);
+};
+ChiefSlider.prototype.refresh = function () {
+  this._refresh();
+};
+	</script>
+</body>
+</html>
